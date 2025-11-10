@@ -32,6 +32,7 @@ After each time you restart your emulator, run:
 
 Or manually:
 ```bash
+adb root
 adb shell "/data/local/tmp/frida-server -D &"
 ```
 
@@ -148,7 +149,7 @@ adb forward tcp:27042 tcp:27042
 Add to your `.bashrc` or `.zshrc`:
 
 ```bash
-alias frida-start='adb shell "/data/local/tmp/frida-server -D &"'
+alias frida-start='adb root && adb shell "/data/local/tmp/frida-server -D &"'
 alias frida-stop='adb shell "pkill -9 frida-server"'
 alias frida-check='adb shell "ps -A | grep frida-server"'
 ```
